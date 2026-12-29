@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Staff | Elite Motors</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/admin.js"></script>
+</head>
+<body>
+<header class="header">
+  <a href="/" class="logo">Elite Motors</a>
+  <nav aria-label="Main">
+    <a href="/">View site</a>
+    <button type="button" class="link" id="logout" hidden>Log out</button>
+  </nav>
+</header>
+
+<main class="admin">
+  <form class="admin-login" id="login" hidden>
+    <h1>Staff login</h1>
+    <label class="field"><span>Password</span>
+      <input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="button">Log in</button>
+    <p class="form-status is-error" id="loginStatus" role="status"></p>
+  </form>
+
+  <div id="dashboard" hidden>
+    <section>
+      <div class="admin-top">
+        <h1>Cars</h1>
+        <button type="button" class="button" id="addCar">Add a car</button>
+      </div>
+      <div class="rows" id="carRows"></div>
+    </section>
+
+    <section class="admin-messages">
+      <div class="admin-top"><h1>Messages</h1></div>
+      <div class="rows" id="messages"></div>
+    </section>
+  </div>
+</main>
+
+<dialog class="editor" id="editor" aria-labelledby="editorTitle">
+  <form id="carForm">
+    <h2 class="wide" id="editorTitle"></h2>
+
+    <label class="field"><span>Brand</span><input name="brand" maxlength="60" required></label>
+    <label class="field"><span>Model</span><input name="model" maxlength="80" required></label>
+    <label class="field"><span>Year</span><input name="year" type="number" min="1900" max="2100" required></label>
+
+    <label class="field"><span>Price (€)</span><input name="price" type="number" min="0" step="any" required></label>
+    <label class="field"><span>Mileage (km)</span><input name="mileage" type="number" min="0"></label>
+    <label class="field"><span>Status</span>
+      <select name="status">
+        <option value="available">Available</option>
+        <option value="reserved">Reserved</option>
+        <option value="sold">Sold</option>
+      </select></label>
+
+    <label class="field"><span>Body</span>
+      <input name="body" list="bodies" maxlength="30"></label>
+    <label class="field"><span>Fuel</span>
+      <input name="fuel" list="fuels" maxlength="30"></label>
+    <label class="field"><span>Transmission</span>
+      <input name="transmission" list="transmissions" maxlength="30"></label>
+
+    <label class="field"><span>Engine</span><input name="engine" maxlength="80"></label>
+    <label class="field"><span>Power (hp)</span><input name="power" type="number" min="1" max="5000"></label>
+    <label class="field"><span>0–100 km/h (seconds)</span><input name="acceleration" type="number" min="0.1" max="100" step="0.1"></label>
+
+    <label class="field"><span>Drivetrain</span>
+      <input name="drivetrain" list="drivetrains" maxlength="40"></label>
+    <label class="field"><span>Colour</span><input name="color" maxlength="40"></label>
+
+    <div class="photos">
+      <div class="field"><span>Photos (the first one is the main photo)</span></div>
+      <ul class="photo-list" id="photoList"></ul>
+      <div class="photo-add">
+        <label><input type="file" id="photoFiles" accept="image/*" multiple>
+          <span class="button button-quiet">Upload photos</span></label>
+        <label class="field"><span>Or paste a photo link</span>
+          <input type="url" id="photoUrl" placeholder="https://"></label>
+        <button type="button" class="button button-quiet" id="addPhotoUrl">Add link</button>
+      </div>
+    </div>
+
+    <label class="field wide"><span>Description</span>
+      <textarea name="description" rows="5" maxlength="4000"></textarea></label>
+    <label class="field wide"><span>Equipment (one item per line)</span>
+      <textarea name="equipment" rows="6"></textarea></label>
+    <label class="check wide"><input name="featured" type="checkbox">
+      <span>Show as the large car at the top of the homepage</span></label>
+
+    <div class="editor-foot">
+      <button class="button" id="saveCar">Save car</button>
+      <button type="button" class="link" id="closeEditor">Cancel</button>
+      <p class="form-status" id="editorStatus" role="status"></p>
+    </div>
+  </form>
+
+  <datalist id="bodies"><option>Saloon<option>Estate<option>Coupé<option>Convertible<option>SUV<option>Hatchback</datalist>
+  <datalist id="fuels"><option>Petrol<option>Diesel<option>Electric<option>Hybrid<option>Plug-in hybrid</datalist>
+  <datalist id="transmissions"><option>Automatic<option>Manual</datalist>
+  <datalist id="drivetrains"><option>All-wheel drive<option>Rear-wheel drive<option>Front-wheel drive</datalist>
+</dialog>
+</body>
+</html>
