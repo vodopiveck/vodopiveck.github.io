@@ -1,0 +1,12 @@
+# Installed by npm
+node_modules/
+
+# Passwords and secrets
+.env
+
+# Customer data and uploaded photos: back these up separately
+database/
+public/uploads/
+
+# Old version of the site
+backup-before-redesign/
