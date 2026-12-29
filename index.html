@@ -1,30 +1,108 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My Website</title>
+  <title>Elite Motors | Performance and luxury cars</title>
+  <meta name="description" content="Browse performance and luxury cars at Elite Motors, estimate monthly payments and book a test drive.">
+  <meta name="theme-color" content="#f1f3f2">
+  <meta name="robots" content="noindex">
   <style>
-    :root { color-scheme: light dark; }
-    body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem; }
-    h1 { font-size: 2.25rem; margin-bottom: 0.25rem; }
-    footer { margin-top: 3rem; font-size: 0.875rem; opacity: 0.7; }
+    [href$="#sell"], [href$="#contact"], [href$="#enquire"], [href="/admin"],
+    #sell, #contact, #enquire, [data-open], .mobile-bar { display: none !important; }
+    .demo-note { padding: 9px var(--gutter); background: var(--ink); color: #fff; font-size: 14px; text-align: center; }
+    main .hero { height: calc(100svh - var(--header) - 40px); }
+    @media (max-width: 700px) { main .hero { height: auto; } }
   </style>
+  <script type="importmap">
+    { "imports": { "/common.js": "/public/common.js", "/dealership.js": "/public/dealership.js" } }
+  </script>
+  <script src="/demo.js"></script>
+  <link rel="icon" href="/public/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap">
+  <link rel="stylesheet" href="/public/style.css">
+  <script type="module" src="/public/home.js"></script>
 </head>
 <body>
-  <header>
-    <h1>Welcome to my website</h1>
-    <p>A short line about what this site is for.</p>
-  </header>
-  <main>
-    <h2>About</h2>
-    <p>Write something about yourself or your project here.</p>
-    <h2>Projects</h2>
-    <ul>
-      <li>First project</li>
-      <li>Second project</li>
-    </ul>
-  </main>
-  <footer>Hosted with GitHub Pages.</footer>
+<p class="demo-note">Demo site. The cars, prices and details are examples and are not for sale.</p>
+<a class="skip" href="#cars">Skip to cars</a>
+
+<header class="header">
+  <a href="/" class="logo">Elite Motors</a>
+  <nav aria-label="Main">
+    <a href="#cars">Cars</a>
+    <a href="#sell" class="wide-only">Sell your car</a>
+    <a href="#contact">Contact</a>
+    <a href="/?saved=1#cars">Saved<span data-saved-count></span></a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="hero" aria-label="Featured car"></section>
+
+  <section class="section" id="cars">
+    <div class="section-head">
+      <h2>In the showroom</h2>
+      <p id="resultCount" role="status"></p>
+    </div>
+
+    <form class="filters" id="filters">
+      <label class="field search"><span>Search</span>
+        <input name="q" type="search" placeholder="Brand or model"></label>
+      <label class="field"><span>Brand</span>
+        <select name="brand"><option value="">All brands</option></select></label>
+      <label class="field"><span>Body</span>
+        <select name="body"><option value="">All bodies</option></select></label>
+      <label class="field"><span>Fuel</span>
+        <select name="fuel"><option value="">All fuels</option></select></label>
+      <label class="field"><span>Price up to</span>
+        <select name="max">
+          <option value="">Any price</option>
+          <option value="30000">€30,000</option>
+          <option value="50000">€50,000</option>
+          <option value="75000">€75,000</option>
+          <option value="100000">€100,000</option>
+          <option value="150000">€150,000</option>
+        </select></label>
+      <label class="field"><span>Sort by</span>
+        <select name="sort">
+          <option value="">Newest listing</option>
+          <option value="low">Price, low to high</option>
+          <option value="high">Price, high to low</option>
+          <option value="mileage">Lowest mileage</option>
+          <option value="power">Most powerful</option>
+        </select></label>
+      <label class="check"><input name="saved" type="checkbox" value="1"> <span>Saved cars only</span></label>
+      <button type="reset" class="link" id="clearFilters" hidden>Clear filters</button>
+    </form>
+
+    <div class="grid" id="carGrid"><p>Loading cars…</p></div>
+  </section>
+
+  <section class="sell" id="sell">
+    <div>
+      <h2>Have a car to sell or trade in?</h2>
+      <p>Send us the make, model, mileage and condition. We will reply with what we need to value it.</p>
+    </div>
+    <button type="button" class="button button-light" id="sellButton">Send car details</button>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div>
+      <h2>Talk to us</h2>
+      <p>Ask about a car, or tell us what you are looking for. To book a test drive, open the car you would like to try.</p>
+      <ul class="contact-details" data-contact-details></ul>
+    </div>
+    <div id="contactForm"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <a href="/" class="logo">Elite Motors</a>
+  <ul class="contact-details" data-contact-details></ul>
+  <p>© <span data-year></span> Elite Motors <a href="/admin">Staff login</a></p>
+</footer>
 </body>
 </html>

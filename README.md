@@ -47,6 +47,13 @@ photos are lost. Look for a "persistent disk" or "volume", or use a virtual serv
 If staff login accepts the password but returns to the login form, check that the site uses HTTPS and
 that `TRUST_PROXY` is right.
 
+## Demo on GitHub Pages
+
+GitHub Pages cannot run the server, so it shows a demo with the sample cars only: no staff area, messages
+or bookings. The demo is `index.html`, `demo.js` and the `cars/` folder. They are made by
+`npm run build-demo`, so do not edit them by hand. Run it again after changing `demo-cars.js`,
+`public/index.html` or `views/car.html`, then upload the result.
+
 ## Backups
 
 Stop the site, then copy these two folders together:
