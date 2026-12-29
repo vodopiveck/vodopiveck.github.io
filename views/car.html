@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- car-head -->
+  <meta name="theme-color" content="#f1f3f2">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/car.js"></script>
+</head>
+<body>
+<header class="header">
+  <a href="/" class="logo">Elite Motors</a>
+  <nav aria-label="Main">
+    <a href="/#cars">Cars</a>
+    <a href="/#sell" class="wide-only">Sell your car</a>
+    <a href="#enquire">Contact</a>
+    <a href="/?saved=1#cars">Saved<span data-saved-count></span></a>
+  </nav>
+</header>
+
+<main>
+  <a class="back" href="/#cars" id="back">Back to all cars</a>
+  <div id="car"><p class="section">Loading car…</p></div>
+
+  <section class="section contact tinted" id="enquire" hidden>
+    <div>
+      <h2 id="enquireTitle"></h2>
+      <p>Choose a date to drive it, or send us a question. We will reply by email or phone.</p>
+      <ul class="contact-details" data-contact-details></ul>
+    </div>
+    <div id="enquireForm"></div>
+  </section>
+
+  <section class="section" id="similar" hidden>
+    <div class="section-head"><h2>You may also like</h2></div>
+    <div class="grid" id="similarGrid"></div>
+  </section>
+</main>
+
+<div class="mobile-bar" id="mobileBar" hidden></div>
+
+<footer class="footer">
+  <a href="/" class="logo">Elite Motors</a>
+  <ul class="contact-details" data-contact-details></ul>
+  <p>© <span data-year></span> Elite Motors <a href="/admin">Staff login</a></p>
+</footer>
+</body>
+</html>
